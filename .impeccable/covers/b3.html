@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Pipeline de Dados da B3 — capa</title>
+<style>
+  @font-face {
+    font-family: "Geist";
+    src: url("../../assets/fonts/geist-latin.woff2") format("woff2");
+    font-weight: 100 900;
+    font-style: normal;
+    font-display: block;
+  }
+  @font-face {
+    font-family: "Geist Mono";
+    src: url("../../assets/fonts/geist-mono-latin.woff2") format("woff2");
+    font-weight: 100 900;
+    font-style: normal;
+    font-display: block;
+  }
+  html, body {
+    width: 1280px;
+    height: 801px;
+    margin: 0;
+    overflow: hidden;
+    background: #1d2021;
+  }
+  svg { display: block; }
+  .headline {
+    font-family: "Geist", system-ui, sans-serif;
+    font-weight: 700;
+    font-size: 360px;
+    letter-spacing: -0.03em;
+    fill: #ebdbb2;
+  }
+  .sub {
+    font-family: "Geist", system-ui, sans-serif;
+    font-weight: 500;
+    font-size: 52px;
+    letter-spacing: -0.02em;
+    fill: #ebdbb2;
+  }
+  .mono {
+    font-family: "Geist Mono", ui-monospace, monospace;
+    font-weight: 500;
+    font-size: 34px;
+    fill: #a89984;
+  }
+  .mono .n { fill: #ebdbb2; }
+  .ns { vector-effect: non-scaling-stroke; }
+</style>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="801" viewBox="0 0 1280 801">
+  <rect width="1280" height="801" fill="#1d2021"/>
+
+  <!-- ============ TEXTO ============ -->
+  <rect x="72" y="226" width="96" height="10" fill="#fe8019"/>
+  <text class="headline" x="54" y="540">B3</text>
+  <text class="sub" x="72" y="626">Pipeline de dados</text>
+  <text class="mono" x="72" y="736"><tspan class="n">6</tspan> tickers · <tspan class="n">5</tspan> anos · <tspan class="n">49</tspan> testes dbt</text>
+
+  <!-- ============ ILUSTRAÇÃO: pilha isométrica ============ -->
+  <!-- Projeção: x = 820 + 2.3(u - v), y = cy - 115 + 1.15(u + v), u e v de 0 a 100 -->
+
+  <!-- preço bruto (fantasma) atrás do indicador -->
+  <polyline points="950,140 972,182 995,150 1018,186 1040,128 1062,158 1085,104 1108,132 1130,84 1155,112 1178,60 1200,80 1210,58"
+            fill="none" stroke="#504945" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+
+  <!-- ---------- Camada 1: bruta (Parquet) ---------- -->
+  <g transform="translate(820 550)">
+    <g stroke="#504945" stroke-width="2" stroke-linejoin="round">
+      <polygon points="-230,0 0,115 0,139 -230,24" fill="#1d2021"/>
+      <polygon points="0,115 230,0 230,24 0,139" fill="#1d2021"/>
+      <polygon points="0,-115 230,0 0,115 -230,0" fill="#282828"/>
+    </g>
+    <g transform="matrix(2.3 1.15 -2.3 1.15 0 -115)">
+      <!-- arquivos soltos, desalinhados -->
+      <rect x="50" y="8"  width="16" height="12" fill="#504945" transform="rotate(8 58 14)"/>
+      <rect x="72" y="5"  width="14" height="18" fill="#fabd2f" transform="rotate(-10 79 14)"/>
+      <rect x="56" y="27" width="12" height="10" fill="#504945" transform="rotate(20 62 32)"/>
+      <rect x="80" y="30" width="14" height="12" fill="#8ec07c" transform="rotate(-6 87 36)"/>
+      <rect x="84" y="56" width="10" height="14" fill="#504945" transform="rotate(15 89 63)"/>
+      <rect x="80" y="80" width="14" height="12" fill="#504945" transform="rotate(-12 87 86)"/>
+      <rect x="56" y="87" width="12" height="8"  fill="#504945" transform="rotate(6 62 91)"/>
+      <!-- linha de preço, serrilhada -->
+      <path class="ns" d="M6 80 L16 66 L26 88 L36 62 L46 82 L56 58 L64 72 L74 50"
+            fill="none" stroke="#282828" stroke-width="22" stroke-linejoin="round" stroke-linecap="round"/>
+      <path class="ns" d="M6 80 L16 66 L26 88 L36 62 L46 82 L56 58 L64 72 L74 50"
+            fill="none" stroke="#fe8019" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"/>
+    </g>
+    <!-- ponto de entrada -->
+    <circle cx="-170.2" cy="-16.1" r="13" fill="#fe8019" stroke="#282828" stroke-width="5"/>
+  </g>
+
+  <!-- pilar 1: sobe da camada bruta para o warehouse -->
+  <line x1="875.2" y1="577.6" x2="875.2" y2="440" stroke="#fe8019" stroke-width="12" stroke-linecap="round"/>
+
+  <!-- ---------- Camada 2: warehouse (DuckDB) ---------- -->
+  <g transform="translate(820 390)">
+    <g stroke="#504945" stroke-width="2" stroke-linejoin="round">
+      <polygon points="-230,0 0,115 0,139 -230,24" fill="#282828"/>
+      <polygon points="0,115 230,0 230,24 0,139" fill="#1d2021"/>
+      <polygon points="0,-115 230,0 0,115 -230,0" fill="#32302f"/>
+    </g>
+    <g transform="matrix(2.3 1.15 -2.3 1.15 0 -115)">
+      <!-- tabela ordenada -->
+      <g fill="#504945">
+        <rect x="54" y="6"  width="16" height="16"/><rect x="78" y="6"  width="16" height="16"/>
+        <rect x="54" y="30" width="16" height="16"/><rect x="78" y="30" width="16" height="16"/>
+        <rect x="6"  y="78" width="16" height="16"/><rect x="30" y="78" width="16" height="16"/>
+        <rect x="54" y="78" width="16" height="16"/>
+      </g>
+      <g fill="#83a598">
+        <rect x="6"  y="54" width="16" height="16"/><rect x="30" y="54" width="16" height="16"/>
+        <rect x="54" y="54" width="16" height="16"/><rect x="78" y="54" width="16" height="16"/>
+      </g>
+      <rect x="78" y="78" width="16" height="16" fill="#8ec07c"/>
+      <!-- linha em degrau, pelos corredores da tabela -->
+      <path class="ns" d="M74 50 L74 74 L50 74"
+            fill="none" stroke="#fe8019" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"/>
+    </g>
+  </g>
+
+  <!-- pilar 2: sobe do warehouse para o star schema -->
+  <line x1="764.8" y1="417.6" x2="764.8" y2="280" stroke="#fe8019" stroke-width="12" stroke-linecap="round"/>
+
+  <!-- ---------- Camada 3: star schema (dbt) ---------- -->
+  <g transform="translate(820 230)">
+    <g stroke="#1d2021" stroke-width="2" stroke-linejoin="round">
+      <polygon points="-230,0 0,115 0,139 -230,24" fill="#a89984"/>
+      <polygon points="0,115 230,0 230,24 0,139" fill="#504945"/>
+      <polygon points="0,-115 230,0 0,115 -230,0" fill="#ebdbb2"/>
+    </g>
+    <g transform="matrix(2.3 1.15 -2.3 1.15 0 -115)">
+      <!-- ligações fato-dimensão -->
+      <g stroke="#1d2021" stroke-width="6" stroke-linecap="round">
+        <line class="ns" x1="50" y1="50" x2="18" y2="18"/>
+        <line class="ns" x1="50" y1="50" x2="82" y2="18"/>
+        <line class="ns" x1="50" y1="50" x2="18" y2="82"/>
+        <line class="ns" x1="50" y1="50" x2="82" y2="82"/>
+      </g>
+      <!-- dimensões -->
+      <g fill="#1d2021">
+        <rect x="9"  y="9"  width="18" height="18"/>
+        <rect x="73" y="9"  width="18" height="18"/>
+        <rect x="9"  y="73" width="18" height="18"/>
+        <rect x="73" y="73" width="18" height="18"/>
+      </g>
+      <!-- chegada da linha vinda de baixo -->
+      <path class="ns" d="M50 74 L50 60" fill="none" stroke="#1d2021" stroke-width="20" stroke-linecap="round"/>
+      <path class="ns" d="M50 74 L50 60" fill="none" stroke="#fe8019" stroke-width="10" stroke-linecap="round"/>
+    </g>
+  </g>
+
+  <!-- contorno escuro do indicador (só aparece sobre a camada clara) -->
+  <path d="M820 230 C850 200 895 160 940 165 S1010 170 1050 140 S1150 90 1210 58"
+        fill="none" stroke="#1d2021" stroke-width="22" stroke-linecap="round"/>
+
+  <!-- tabela fato -->
+  <g transform="translate(820 230)">
+    <g transform="matrix(2.3 1.15 -2.3 1.15 0 -115)">
+      <rect class="ns" x="38" y="38" width="24" height="24" fill="#fe8019" stroke="#1d2021" stroke-width="5" stroke-linejoin="round"/>
+    </g>
+  </g>
+
+  <!-- indicador limpo: média móvel saindo do modelo -->
+  <path d="M820 230 C850 200 895 160 940 165 S1010 170 1050 140 S1150 90 1210 58"
+        fill="none" stroke="#fe8019" stroke-width="12" stroke-linecap="round"/>
+  <circle cx="1210" cy="58" r="18" fill="#fe8019"/>
+
+  <!-- ============ RÓTULOS DAS CAMADAS ============ -->
+  <g stroke="#504945" stroke-width="3" stroke-linecap="round">
+    <line x1="1054" y1="242" x2="1066" y2="242"/>
+    <line x1="1054" y1="402" x2="1066" y2="402"/>
+    <line x1="1054" y1="562" x2="1066" y2="562"/>
+  </g>
+  <text class="mono" x="1078" y="254"><tspan class="n">dbt</tspan></text>
+  <text class="mono" x="1078" y="414">DuckDB</text>
+  <text class="mono" x="1078" y="574">Parquet</text>
+</svg>
+</body>
+</html>

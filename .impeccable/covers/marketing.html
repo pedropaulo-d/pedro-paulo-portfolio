@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Mídia Paga · capa</title>
+<style>
+  @font-face {
+    font-family: "Geist";
+    src: url("../../assets/fonts/geist-latin.woff2") format("woff2");
+    font-weight: 100 900;
+    font-style: normal;
+    font-display: block;
+  }
+  @font-face {
+    font-family: "Geist Mono";
+    src: url("../../assets/fonts/geist-mono-latin.woff2") format("woff2");
+    font-weight: 100 900;
+    font-style: normal;
+    font-display: block;
+  }
+
+  html, body {
+    width: 1280px;
+    height: 801px;
+    margin: 0;
+    overflow: hidden;
+    background: #1d2021;
+  }
+  body {
+    position: relative;
+    font-family: "Geist", system-ui, -apple-system, "Segoe UI", sans-serif;
+    color: #ebdbb2;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: geometricPrecision;
+  }
+
+  .art {
+    position: absolute;
+    inset: 0;
+    width: 1280px;
+    height: 801px;
+    display: block;
+  }
+
+  .t {
+    position: absolute;
+    left: 72px;
+    margin: 0;
+    white-space: nowrap;
+  }
+
+  h1.t {
+    top: 74px;
+    font-size: 128px;
+    line-height: 120px;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    color: #ebdbb2;
+  }
+
+  .sub {
+    top: 350px;
+    font-size: 40px;
+    line-height: 52px;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    color: #ebdbb2;
+  }
+  .sub .sep { color: #a89984; }
+  .bronze { color: #fe8019; }
+  .silver { color: #a89984; }
+  .gold   { color: #fabd2f; }
+
+  .src {
+    font-size: 34px;
+    line-height: 40px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+  .src.meta   { top: 523px; color: #83a598; }
+  .src.google { top: 587px; color: #8ec07c; }
+
+  .stats {
+    top: 708px;
+    font-family: "Geist Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+    font-size: 34px;
+    line-height: 44px;
+    font-weight: 500;
+    color: #a89984;
+  }
+  .stats b { font-weight: 600; color: #ebdbb2; }
+</style>
+</head>
+<body>
+
+<svg class="art" viewBox="0 0 1280 801" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <g stroke="#1d2021" stroke-width="2" stroke-linejoin="round">
+
+    <!-- piso -->
+    <polygon points="950,386 1250,536 950,686 650,536" fill="#282828" stroke="#504945" stroke-width="2"/>
+    <polygon points="950,406 1210,536 950,666 690,536" fill="#1d2021" opacity="0.55" stroke="none"/>
+
+    <!-- Bronze -->
+    <polygon points="690,476 950,606 950,656 690,526" fill="#fe8019"/>
+    <polygon points="690,476 950,606 950,656 690,526" fill="#1d2021" opacity="0.2" stroke="none"/>
+    <polygon points="1210,476 950,606 950,656 1210,526" fill="#fe8019"/>
+    <polygon points="1210,476 950,606 950,656 1210,526" fill="#1d2021" opacity="0.46" stroke="none"/>
+    <polygon points="950,346 1210,476 950,606 690,476" fill="#fe8019"/>
+    <polygon points="950,371 1160,476 950,581 740,476" fill="#1d2021" opacity="0.34" stroke="none"/>
+
+    <!-- Silver -->
+    <polygon points="740,398 950,503 950,553 740,448" fill="#a89984"/>
+    <polygon points="740,398 950,503 950,553 740,448" fill="#1d2021" opacity="0.2" stroke="none"/>
+    <polygon points="1160,398 950,503 950,553 1160,448" fill="#a89984"/>
+    <polygon points="1160,398 950,503 950,553 1160,448" fill="#1d2021" opacity="0.46" stroke="none"/>
+    <polygon points="950,293 1160,398 950,503 740,398" fill="#a89984"/>
+    <polygon points="950,318 1110,398 950,478 790,398" fill="#1d2021" opacity="0.34" stroke="none"/>
+
+    <!-- Gold -->
+    <polygon points="790,320 950,400 950,450 790,370" fill="#fabd2f"/>
+    <polygon points="790,320 950,400 950,450 790,370" fill="#1d2021" opacity="0.2" stroke="none"/>
+    <polygon points="1110,320 950,400 950,450 1110,370" fill="#fabd2f"/>
+    <polygon points="1110,320 950,400 950,450 1110,370" fill="#1d2021" opacity="0.46" stroke="none"/>
+    <polygon points="950,240 1110,320 950,400 790,320" fill="#fabd2f"/>
+
+    <!-- sombras das colunas no topo Gold -->
+    <polygon points="885,304 943,333 885,362 827,333" fill="#1d2021" opacity="0.28" stroke="none"/>
+    <polygon points="1015,304 1073,333 1015,362 957,333" fill="#1d2021" opacity="0.28" stroke="none"/>
+
+    <!-- coluna do canal azul -->
+    <polygon points="837,180 885,204 885,344 837,320" fill="#83a598"/>
+    <polygon points="837,180 885,204 885,344 837,320" fill="#1d2021" opacity="0.2" stroke="none"/>
+    <polygon points="933,180 885,204 885,344 933,320" fill="#83a598"/>
+    <polygon points="933,180 885,204 885,344 933,320" fill="#1d2021" opacity="0.46" stroke="none"/>
+    <polygon points="885,156 933,180 885,204 837,180" fill="#83a598"/>
+
+    <!-- coluna do canal aqua -->
+    <polygon points="967,115 1015,139 1015,344 967,320" fill="#8ec07c"/>
+    <polygon points="967,115 1015,139 1015,344 967,320" fill="#1d2021" opacity="0.2" stroke="none"/>
+    <polygon points="1063,115 1015,139 1015,344 1063,320" fill="#8ec07c"/>
+    <polygon points="1063,115 1015,139 1015,344 1063,320" fill="#1d2021" opacity="0.46" stroke="none"/>
+    <polygon points="1015,91 1063,115 1015,139 967,115" fill="#8ec07c"/>
+
+    <!-- entradas na face do Bronze -->
+    <polygon points="766,522 786,532 786,566 766,556" fill="#1d2021" stroke="none"/>
+    <polygon points="894,586 914,596 914,630 894,620" fill="#1d2021" stroke="none"/>
+  </g>
+
+  <!-- fluxos em lotes (extração incremental) -->
+  <g fill="none" stroke-width="20" stroke-linecap="butt">
+    <path d="M776 544 H290" stroke="#83a598" stroke-dasharray="70 11"/>
+    <path d="M904 608 H290" stroke="#8ec07c" stroke-dasharray="70 11"/>
+  </g>
+</svg>
+
+<h1 class="t">Mídia<br>Paga</h1>
+
+<p class="t sub">Arquitetura ELT<br><span class="bronze">Bronze</span><span class="sep">,</span> <span class="silver">Silver</span><span class="sep">,</span> <span class="gold">Gold</span></p>
+
+<p class="t src meta">Meta Ads</p>
+<p class="t src google">Google Ads</p>
+
+<p class="t stats"><b>11</b> modelos · <b>110</b> testes dbt · <b>985</b> testes Python</p>
+
+</body>
+</html>

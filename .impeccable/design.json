@@ -1,0 +1,91 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-02T14:00:00-04:00",
+  "title": "Design System: Portfólio Pedro Paulo Lopes Alves",
+  "extensions": {
+    "colorMeta": {
+      "signal-orange": { "role": "primary", "displayName": "Signal Orange", "canonical": "#fe8019" },
+      "verified-aqua": { "role": "secondary", "displayName": "Verified Aqua", "canonical": "#8ec07c" },
+      "ground": { "role": "neutral", "displayName": "Ground", "canonical": "#1d2021" },
+      "surface": { "role": "neutral", "displayName": "Surface", "canonical": "#282828" },
+      "ink": { "role": "neutral", "displayName": "Ink", "canonical": "#ebdbb2" }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display", "purpose": "Hero h1 only." },
+      "label": { "displayName": "Label", "purpose": "Tags, dates and proof lines in Geist Mono." }
+    },
+    "shadows": [
+      { "name": "card-rest", "value": "0 1px 2px rgba(0,0,0,.35), 0 12px 28px -16px rgba(0,0,0,.7)", "purpose": "Project cards and portrait." },
+      { "name": "card-hover", "value": "0 2px 4px rgba(0,0,0,.4), 0 22px 40px -18px rgba(0,0,0,.8)", "purpose": "Project card hover." }
+    ],
+    "motion": [
+      { "name": "ease-expo-out", "value": "cubic-bezier(.16, 1, .3, 1)", "purpose": "Hero entrance, card reveal and hover." }
+    ],
+    "breakpoints": [
+      { "name": "md", "value": "700px" },
+      { "name": "nav", "value": "860px" },
+      { "name": "lg", "value": "960px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The single orange action: CV download, GitHub.",
+      "html": "<button class=\"ds-btn-primary\">Baixar CV</button>",
+      "css": ".ds-btn-primary{background:#fe8019;color:#1d2021;font:600 15px/1 Geist,system-ui,sans-serif;min-height:44px;padding:10px 19px;border:1px solid transparent;border-radius:8px;cursor:pointer}.ds-btn-primary:hover{filter:brightness(.92)}.ds-btn-primary:focus-visible{outline:2px solid #fabd2f;outline-offset:3px}"
+    },
+    {
+      "name": "Ghost Button",
+      "kind": "button",
+      "refersTo": "button-ghost",
+      "description": "Secondary action with a hairline border.",
+      "html": "<button class=\"ds-btn-ghost\">Ver projetos</button>",
+      "css": ".ds-btn-ghost{background:transparent;color:#ebdbb2;font:500 15px/1 Geist,system-ui,sans-serif;min-height:44px;padding:10px 19px;border:1px solid #504945;border-radius:8px;cursor:pointer}.ds-btn-ghost:hover{background:#32302f;border-color:#a89984}.ds-btn-ghost:focus-visible{outline:2px solid #fabd2f;outline-offset:3px}"
+    },
+    {
+      "name": "Tag",
+      "kind": "chip",
+      "refersTo": "tag",
+      "description": "Mono technology tag on project and role cards.",
+      "html": "<span class=\"ds-tag\">Airflow</span>",
+      "css": ".ds-tag{display:inline-block;font:400 12px/1 'Geist Mono',ui-monospace,monospace;padding:6.4px 9.6px;color:#a89984;border:1px solid #504945;border-radius:6px}"
+    },
+    {
+      "name": "Project Card",
+      "kind": "card",
+      "refersTo": "project-card",
+      "description": "Cover, title, description, proof line and tags.",
+      "html": "<article class=\"ds-card\"><h4>Pipeline de Dados da B3</h4><p>Python, dbt e Airflow.</p><p class=\"ds-proof\">49 testes dbt</p></article>",
+      "css": ".ds-card{background:#282828;color:#ebdbb2;border:1px solid #3c3836;border-radius:12px;padding:20px;font-family:Geist,system-ui,sans-serif;box-shadow:0 1px 2px rgba(0,0,0,.35),0 12px 28px -16px rgba(0,0,0,.7)}.ds-card h4{margin:0 0 8px;font-size:20px;font-weight:600;letter-spacing:-.02em}.ds-card p{margin:0 0 8px;color:#a89984;font-size:15px}.ds-proof{font:400 12px 'Geist Mono',monospace;color:#8ec07c}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Straight Dev Portfolio",
+    "overview": "The owner chose the category standard on purpose: a dark developer portfolio, played straight, in the Gruvbox palette, with Linear and Vercel as the craft bar. The page is one calm column of work. Content leads, the interface recedes, and the only expressive material is the project covers themselves.",
+    "keyCharacteristics": [
+      "Gruvbox dark hard by default; Gruvbox light as the alternate theme, same token names.",
+      "One action color (orange). Aqua marks current and proof. Yellow is only focus and text selection.",
+      "Geist at 600 with tight tracking for headings; Geist Mono only for tags, dates and proof lines.",
+      "Hairline borders and soft real shadows; no gradients, glass or decoration."
+    ],
+    "rules": [
+      { "name": "The One Action Rule", "body": "Orange is used only for the thing to click. Never for decoration or status.", "section": "colors" },
+      { "name": "The Mono Is Data Rule", "body": "Mono appears only for tags, dates and measurements. Never as a technical costume on prose or headings.", "section": "typography" },
+      { "name": "The No Halo Rule", "body": "No zero-offset glow, no hard offset shadow.", "section": "elevation" }
+    ],
+    "dos": [
+      "Do keep orange for actions and aqua for current and proof.",
+      "Do keep both themes on the same token names and check 4.5:1 for text.",
+      "Do put the numbers a reviewer can verify in the project proof line.",
+      "Do respect prefers-reduced-motion; content is visible without JavaScript."
+    ],
+    "donts": [
+      "Don't add gradient text, glass, glow, hard offset shadows, kickers above headings, or section numbers.",
+      "Don't add decorative hero art; the photo and the facts panel are the hero.",
+      "Don't use monospace for body copy or headings.",
+      "Don't put client data or client names on the page."
+    ]
+  }
+}

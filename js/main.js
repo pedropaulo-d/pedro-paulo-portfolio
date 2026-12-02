@@ -18,10 +18,9 @@
   function syncTheme() {
     var isLight = root.getAttribute('data-theme') === 'light';
     if (themeColorMeta) {
-      themeColorMeta.setAttribute('content', isLight ? '#F4F7FB' : '#050812');
+      themeColorMeta.setAttribute('content', isLight ? '#fbf1c7' : '#1d2021');
     }
     if (themeToggle) {
-      themeToggle.setAttribute('aria-pressed', String(isLight));
       themeToggle.setAttribute(
         'aria-label',
         isLight ? 'Ativar tema escuro' : 'Ativar tema claro'
@@ -52,6 +51,8 @@
     menuToggle.setAttribute('aria-expanded', 'true');
     menuToggle.setAttribute('aria-label', 'Fechar menu');
     document.body.classList.add('nav-open');
+    var first = nav.querySelector('.nav-link');
+    if (first) { first.focus(); }
   }
 
   function closeMenu() {
@@ -128,26 +129,8 @@
       });
     }, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' });
 
+    root.classList.add('reveal-ready');
     animated.forEach(function (el) { io.observe(el); });
-  }
-
-  /* ----------------------------------------------------------------------
-     4b) Parallax sutil dos brilhos do hero (desktop, sem reduced-motion)
-     ---------------------------------------------------------------------- */
-  var hero = document.getElementById('hero');
-  if (hero && !reduceMotion && window.matchMedia('(min-width: 768px)').matches) {
-    var ticking = false;
-    var updateParallax = function () {
-      var y = window.scrollY;
-      if (y < window.innerHeight) {
-        hero.style.setProperty('--py', String(Math.round(y * 0.12)));
-      }
-      ticking = false;
-    };
-    window.addEventListener('scroll', function () {
-      if (!ticking) { window.requestAnimationFrame(updateParallax); ticking = true; }
-    }, { passive: true });
-    updateParallax();
   }
 
   /* ----------------------------------------------------------------------
@@ -166,7 +149,7 @@
         navLinks.forEach(function (link) {
           var active = link.getAttribute('href') === '#' + id;
           if (active) {
-            link.setAttribute('aria-current', 'true');
+            link.setAttribute('aria-current', 'location');
           } else {
             link.removeAttribute('aria-current');
           }
@@ -251,53 +234,82 @@
   }
 
   /* ----------------------------------------------------------------------
-     8) Carrossel scroll-snap (subgrupos de projetos)
-        — swipe no mobile; no desktop o CSS vira grade 2 × 2 e a navegação
-          some porque todos os cards já cabem (sem overflow). Robusto a
-          novos <article>.
+     7c) Progresso de leitura, header que some ao descer, linha do tempo
      ---------------------------------------------------------------------- */
-  Array.prototype.forEach.call(document.querySelectorAll('[data-carousel]'), function (carousel) {
-    var rail = carousel.querySelector('[data-carousel-rail]');
-    if (!rail) { return; }
+  var progress = document.getElementById('progress');
+  var expList = document.querySelector('.exp');
+  var expItems = expList ? Array.prototype.slice.call(expList.querySelectorAll('.exp-item')) : [];
+  var lastY = window.scrollY;
+  var scrollTick = false;
 
-    var nav = carousel.querySelector('.carousel-nav');
-    var prevBtn = carousel.querySelector('[data-carousel-prev]');
-    var nextBtn = carousel.querySelector('[data-carousel-next]');
+  function onScrollFx() {
+    var y = window.scrollY;
+    var max = document.documentElement.scrollHeight - window.innerHeight;
+    if (progress) { progress.style.setProperty('--scroll', max > 0 ? Math.min(y / max, 1).toFixed(4) : 0); }
 
-    function maxScroll() { return rail.scrollWidth - rail.clientWidth; }
-
-    function update() {
-      var overflow = maxScroll() > 4;
-      if (nav) { nav.hidden = !overflow; }
-      if (!overflow) { return; }
-      var x = rail.scrollLeft;
-      // O padding de foco da trilha faz o primeiro snap terminar em ~4px.
-      if (prevBtn) { prevBtn.disabled = x <= 6; }
-      if (nextBtn) { nextBtn.disabled = x >= maxScroll() - 1; }
-    }
-
-    function page(dir) {
-      var amount = Math.max(rail.clientWidth * 0.85, 240);
-      rail.scrollBy({ left: dir * amount, behavior: reduceMotion ? 'auto' : 'smooth' });
-    }
-
-    if (prevBtn) { prevBtn.addEventListener('click', function () { page(-1); }); }
-    if (nextBtn) { nextBtn.addEventListener('click', function () { page(1); }); }
-
-    var ticking = false;
-    rail.addEventListener('scroll', function () {
-      if (!ticking) {
-        window.requestAnimationFrame(function () { update(); ticking = false; });
-        ticking = true;
+    if (header && !reduceMotion) {
+      var goingDown = y > lastY + 4;
+      var goingUp = y < lastY - 4;
+      var menuOpen = nav && nav.classList.contains('open');
+      var focusInside = header.contains(document.activeElement);
+      if (y < 160 || goingUp || menuOpen || focusInside) {
+        header.classList.remove('is-hidden');
+      } else if (goingDown) {
+        header.classList.add('is-hidden');
       }
-    }, { passive: true });
+    }
+    lastY = y;
 
-    window.addEventListener('resize', update);
-    update();
-  });
+    if (expList) {
+      var r = expList.getBoundingClientRect();
+      var p = (window.innerHeight * 0.6 - r.top) / r.height;
+      expList.style.setProperty('--p', Math.max(0, Math.min(p, 1)).toFixed(4));
+      expItems.forEach(function (item) {
+        var ir = item.getBoundingClientRect();
+        item.classList.toggle('is-reached', ir.top < window.innerHeight * 0.6);
+      });
+    }
+    scrollTick = false;
+  }
+  window.addEventListener('scroll', function () {
+    if (!scrollTick) { window.requestAnimationFrame(onScrollFx); scrollTick = true; }
+  }, { passive: true });
+  window.addEventListener('resize', onScrollFx);
+  onScrollFx();
 
   /* ----------------------------------------------------------------------
-     9) Capa alternável do card (arquitetura × dashboard)
+     7d) Inclinação 3D e spotlight nos cards de projeto (só mouse/caneta,
+         sem reduced-motion). Atualiza só variáveis CSS, uma vez por frame.
+     ---------------------------------------------------------------------- */
+  var fine = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  if (fine && !reduceMotion) {
+    Array.prototype.forEach.call(document.querySelectorAll('.project'), function (card) {
+      var maxTilt = card.classList.contains('feature') ? 2 : 5;
+      var raf = 0;
+      var evt = null;
+      function paint() {
+        raf = 0;
+        var b = card.getBoundingClientRect();
+        var px = (evt.clientX - b.left) / b.width;
+        var py = (evt.clientY - b.top) / b.height;
+        card.style.setProperty('--ry', ((px - 0.5) * 2 * maxTilt).toFixed(2) + 'deg');
+        card.style.setProperty('--rx', ((0.5 - py) * 2 * maxTilt).toFixed(2) + 'deg');
+        card.style.setProperty('--mx', (px * 100).toFixed(1) + '%');
+        card.style.setProperty('--my', (py * 100).toFixed(1) + '%');
+      }
+      card.addEventListener('pointermove', function (e) {
+        evt = e;
+        if (!raf) { raf = window.requestAnimationFrame(paint); }
+      });
+      card.addEventListener('pointerleave', function () {
+        card.style.setProperty('--rx', '0deg');
+        card.style.setProperty('--ry', '0deg');
+      });
+    });
+  }
+
+  /* ----------------------------------------------------------------------
+     8) Capa alternável do card (arquitetura × dashboard)
         — sem JS os botões ficam ocultos (CSS) e só a primeira imagem aparece.
      ---------------------------------------------------------------------- */
   Array.prototype.forEach.call(document.querySelectorAll('[data-media-toggle]'), function (media) {

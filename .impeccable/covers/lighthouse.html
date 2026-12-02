@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Lighthouse · Desafio de Dados e IA</title>
+<style>
+  @font-face {
+    font-family: "Geist";
+    src: url("../../assets/fonts/geist-latin.woff2") format("woff2");
+    font-weight: 100 900;
+    font-style: normal;
+    font-display: block;
+  }
+  @font-face {
+    font-family: "Geist Mono";
+    src: url("../../assets/fonts/geist-mono-latin.woff2") format("woff2");
+    font-weight: 100 900;
+    font-style: normal;
+    font-display: block;
+  }
+  html, body {
+    width: 1280px;
+    height: 801px;
+    margin: 0;
+    overflow: hidden;
+    background: #1d2021;
+  }
+  svg { display: block; }
+  .headline {
+    font-family: "Geist", system-ui, sans-serif;
+    font-weight: 700;
+    font-size: 160px;
+    letter-spacing: -0.03em;
+    fill: #ebdbb2;
+  }
+  .subtitle {
+    font-family: "Geist", system-ui, sans-serif;
+    font-weight: 500;
+    font-size: 48px;
+    letter-spacing: -0.01em;
+    fill: #a89984;
+  }
+  .data {
+    font-family: "Geist Mono", ui-monospace, monospace;
+    font-weight: 500;
+    font-size: 36px;
+    fill: #ebdbb2;
+  }
+  .data .sep { fill: #fe8019; }
+</style>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="801" viewBox="0 0 1280 801" role="img" aria-label="Lighthouse, Desafio de Dados e IA">
+  <defs>
+    <!-- Beam shape, also used to clip the lit version of the bars -->
+    <clipPath id="beamClip">
+      <polygon points="1050,190 0,560 0,801 480,801 1050,242"/>
+    </clipPath>
+    <linearGradient id="beamFill" gradientUnits="userSpaceOnUse" x1="1050" y1="215" x2="120" y2="660">
+      <stop offset="0" stop-color="#fabd2f" stop-opacity="0.36"/>
+      <stop offset="1" stop-color="#fabd2f" stop-opacity="0.07"/>
+    </linearGradient>
+    <clipPath id="towerClip">
+      <polygon points="1032,262 1128,262 1160,660 1000,660"/>
+    </clipPath>
+
+    <!-- Front row of bars (no fill: inherited from <use>) -->
+    <g id="barsFront">
+      <rect x="72"  y="610" width="30" height="80"  rx="3"/>
+      <rect x="128" y="570" width="30" height="120" rx="3"/>
+      <rect x="184" y="590" width="30" height="100" rx="3"/>
+      <rect x="240" y="540" width="30" height="150" rx="3"/>
+      <rect x="296" y="560" width="30" height="130" rx="3"/>
+      <rect x="352" y="580" width="30" height="110" rx="3"/>
+      <rect x="408" y="540" width="30" height="150" rx="3"/>
+      <rect x="464" y="520" width="30" height="170" rx="3"/>
+      <rect x="520" y="550" width="30" height="140" rx="3"/>
+      <rect x="576" y="510" width="30" height="180" rx="3"/>
+      <rect x="632" y="530" width="30" height="160" rx="3"/>
+      <rect x="688" y="530" width="30" height="160" rx="3"/>
+      <rect x="744" y="560" width="30" height="130" rx="3"/>
+      <rect x="800" y="590" width="30" height="100" rx="3"/>
+      <rect x="856" y="570" width="30" height="120" rx="3"/>
+      <rect x="912" y="600" width="30" height="90"  rx="3"/>
+    </g>
+    <!-- Back row of thinner bars -->
+    <g id="barsBack">
+      <rect x="108" y="560" width="14" height="130" rx="2"/>
+      <rect x="164" y="600" width="14" height="90"  rx="2"/>
+      <rect x="220" y="530" width="14" height="160" rx="2"/>
+      <rect x="276" y="570" width="14" height="120" rx="2"/>
+      <rect x="332" y="520" width="14" height="170" rx="2"/>
+      <rect x="388" y="550" width="14" height="140" rx="2"/>
+      <rect x="444" y="590" width="14" height="100" rx="2"/>
+      <rect x="500" y="500" width="14" height="190" rx="2"/>
+      <rect x="556" y="540" width="14" height="150" rx="2"/>
+      <rect x="612" y="570" width="14" height="120" rx="2"/>
+      <rect x="668" y="500" width="14" height="190" rx="2"/>
+      <rect x="724" y="550" width="14" height="140" rx="2"/>
+      <rect x="780" y="580" width="14" height="110" rx="2"/>
+      <rect x="836" y="540" width="14" height="150" rx="2"/>
+      <rect x="892" y="610" width="14" height="80"  rx="2"/>
+    </g>
+  </defs>
+
+  <!-- Ground -->
+  <rect width="1280" height="801" fill="#1d2021"/>
+
+  <!-- Beams -->
+  <polygon points="1050,190 0,560 0,801 480,801 1050,242" fill="url(#beamFill)"/>
+  <polygon points="1110,190 1280,146 1280,304 1110,242" fill="#fabd2f" fill-opacity="0.16"/>
+
+  <!-- Data field: unlit, then lit copy clipped by the beam -->
+  <use href="#barsBack"  fill="#32302f"/>
+  <use href="#barsFront" fill="#504945"/>
+  <g clip-path="url(#beamClip)">
+    <use href="#barsBack"  fill="#fabd2f"/>
+    <use href="#barsFront" fill="#fe8019"/>
+  </g>
+
+  <!-- Data points: observed (solid) and forecast (rings) inside the beam -->
+  <g fill="#fabd2f">
+    <circle cx="392" cy="486" r="9"/>
+    <circle cx="448" cy="462" r="9"/>
+    <circle cx="504" cy="470" r="9"/>
+    <circle cx="560" cy="436" r="9"/>
+    <circle cx="616" cy="444" r="9"/>
+    <circle cx="672" cy="410" r="9"/>
+    <circle cx="728" cy="418" r="9"/>
+  </g>
+  <g fill="none" stroke="#8ec07c" stroke-width="5">
+    <circle cx="784" cy="384" r="9"/>
+    <circle cx="840" cy="370" r="9"/>
+    <circle cx="896" cy="352" r="9"/>
+  </g>
+  <!-- Points still in the dark -->
+  <g fill="#504945">
+    <circle cx="872" cy="500" r="9"/>
+    <circle cx="940" cy="450" r="9"/>
+    <circle cx="950" cy="560" r="9"/>
+  </g>
+
+  <!-- Ground strip -->
+  <rect x="0" y="690" width="1280" height="111" fill="#282828"/>
+  <rect x="0" y="689" width="1280" height="2" fill="#504945"/>
+
+  <!-- Lighthouse -->
+  <g>
+    <!-- rock -->
+    <polygon points="952,690 988,660 1172,660 1208,690" fill="#504945"/>
+    <!-- tower -->
+    <polygon points="1032,262 1128,262 1160,660 1000,660" fill="#ebdbb2"/>
+    <g clip-path="url(#towerClip)">
+      <rect x="990" y="336" width="180" height="84" fill="#fe8019"/>
+      <rect x="990" y="500" width="180" height="84" fill="#fe8019"/>
+      <!-- shaded side for depth -->
+      <polygon points="1098,262 1128,262 1160,660 1112,660" fill="#1d2021" fill-opacity="0.2"/>
+    </g>
+    <!-- window and door -->
+    <rect x="1066" y="444" width="28" height="36" rx="14" fill="#1d2021"/>
+    <path d="M1060 660 V626 a20 20 0 0 1 40 0 V660 Z" fill="#1d2021"/>
+    <!-- lantern room -->
+    <rect x="1050" y="186" width="60" height="62" fill="#fabd2f"/>
+    <rect x="1068" y="186" width="4" height="62" fill="#1d2021"/>
+    <rect x="1088" y="186" width="4" height="62" fill="#1d2021"/>
+    <!-- roof -->
+    <polygon points="1036,188 1124,188 1080,128" fill="#fe8019"/>
+    <rect x="1077" y="104" width="6" height="28" fill="#ebdbb2"/>
+    <circle cx="1080" cy="102" r="8" fill="#ebdbb2"/>
+    <!-- gallery -->
+    <rect x="1012" y="246" width="136" height="18" rx="2" fill="#a89984"/>
+    <g stroke="#ebdbb2" stroke-width="4" stroke-linecap="square">
+      <line x1="1016" y1="222" x2="1144" y2="222"/>
+      <line x1="1016" y1="222" x2="1016" y2="246"/>
+      <line x1="1048" y1="222" x2="1048" y2="246"/>
+      <line x1="1112" y1="222" x2="1112" y2="246"/>
+      <line x1="1144" y1="222" x2="1144" y2="246"/>
+    </g>
+  </g>
+
+  <!-- Text -->
+  <text class="headline" x="66" y="218">Lighthouse</text>
+  <text class="subtitle" x="72" y="302">Desafio de Dados e IA</text>
+  <text class="data" x="72" y="760">24 CSVs <tspan class="sep">·</tspan> 433.424 linhas <tspan class="sep">·</tspan> 129 testes</text>
+</svg>
+</body>
+</html>

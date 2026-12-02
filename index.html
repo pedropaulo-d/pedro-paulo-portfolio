@@ -5,10 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
   <!-- ===== SEO ===== -->
-  <title>Pedro Paulo Lopes Alves · Engenheiro de Dados</title>
-  <meta name="description" content="Portfólio de Pedro Paulo Lopes Alves — Engenheiro de Dados. Pipelines ETL/ELT, integração de APIs, modelagem dimensional, automação de rotinas e análise de dados." />
+  <title>Pedro Paulo Lopes Alves · Dados, Automação e IA</title>
+  <meta name="description" content="Portfólio de Pedro Paulo Lopes Alves. Engenharia de dados, automação e IA aplicada à operação: pipelines ETL/ELT testados, modelagem dimensional, integração de APIs e automações com revisão humana." />
   <meta name="author" content="Pedro Paulo Lopes Alves" />
-  <meta name="theme-color" content="#050812" />
+  <meta name="theme-color" content="#1d2021" />
   <meta name="color-scheme" content="dark light" />
   <link rel="canonical" href="https://pedropaulo.dev.br/" />
 
@@ -17,21 +17,21 @@
   <meta property="og:locale" content="pt_BR" />
   <meta property="og:url" content="https://pedropaulo.dev.br/" />
   <meta property="og:site_name" content="Pedro Paulo Lopes Alves" />
-  <meta property="og:title" content="Pedro Paulo Lopes Alves · Engenheiro de Dados" />
-  <meta property="og:description" content="Pipelines ETL/ELT, integração de APIs, modelagem dimensional e automação de rotinas de dados." />
+  <meta property="og:title" content="Pedro Paulo Lopes Alves · Dados, Automação e IA" />
+  <meta property="og:description" content="Pipelines ETL/ELT testados, modelagem dimensional e automações com IA e revisão humana." />
   <meta property="og:image" content="https://pedropaulo.dev.br/assets/card-link.jpg" />
   <meta property="og:image:secure_url" content="https://pedropaulo.dev.br/assets/card-link.jpg" />
   <meta property="og:image:type" content="image/jpeg" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content="Pedro Paulo Lopes Alves — Engenheiro de Dados" />
+  <meta property="og:image:alt" content="Pedro Paulo Lopes Alves — Dados, Automação e IA" />
 
   <!-- ===== Twitter ===== -->
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Pedro Paulo Lopes Alves · Engenheiro de Dados" />
-  <meta name="twitter:description" content="Pipelines ETL/ELT, integração de APIs, modelagem dimensional e automação de rotinas de dados." />
+  <meta name="twitter:title" content="Pedro Paulo Lopes Alves · Dados, Automação e IA" />
+  <meta name="twitter:description" content="Pipelines ETL/ELT testados, modelagem dimensional e automações com IA e revisão humana." />
   <meta name="twitter:image" content="https://pedropaulo.dev.br/assets/card-link.jpg" />
-  <meta name="twitter:image:alt" content="Pedro Paulo Lopes Alves — Engenheiro de Dados" />
+  <meta name="twitter:image:alt" content="Pedro Paulo Lopes Alves — Dados, Automação e IA" />
 
   <!-- ===== Favicon ===== -->
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
@@ -42,7 +42,7 @@
     "@context": "https://schema.org",
     "@type": "Person",
     "name": "Pedro Paulo Lopes Alves",
-    "jobTitle": "Engenheiro de Dados",
+    "jobTitle": "Analista de Processos, Automação e IA",
     "email": "mailto:paulopedro.dev@gmail.com",
     "address": {
       "@type": "PostalAddress",
@@ -54,19 +54,17 @@
       "https://linkedin.com/in/pedropaulo-d",
       "https://github.com/pedropaulo-d"
     ],
-    "knowsAbout": ["Engenharia de Dados", "Análise de Dados", "ETL", "ELT", "Modelagem Dimensional", "dbt", "Airflow", "Python", "SQL", "PostgreSQL", "Docker"]
+    "knowsAbout": ["Engenharia de Dados", "Automação", "Inteligência Artificial aplicada", "ETL", "ELT", "Modelagem Dimensional", "dbt", "Airflow", "Python", "SQL", "PostgreSQL", "Docker"]
   }
   </script>
 
-  <!-- ===== Fonts (Google Fonts) ===== -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <!-- ===== Fontes (hospedadas no próprio site) ===== -->
+  <link rel="preload" href="assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin />
 
   <!-- ===== Styles ===== -->
   <link rel="stylesheet" href="css/styles.css" />
 
-  <!-- ===== Anti-FOUC: aplica o tema salvo antes do paint (dark é o padrão) ===== -->
+  <!-- ===== Anti-FOUC: aplica o tema salvo antes do paint (escuro é o padrão) ===== -->
   <script>
     (function () {
       document.documentElement.classList.add('js');
@@ -84,17 +82,15 @@
 </head>
 
 <body>
-  <!-- Skip link (acessibilidade) -->
   <a class="skip-link" href="#hero">Pular para o conteúdo</a>
+  <div class="progress" id="progress" aria-hidden="true"></div>
 
   <!-- ============================================================= -->
   <!-- HEADER                                                        -->
   <!-- ============================================================= -->
   <header class="site-header" id="site-header">
     <div class="container header-inner">
-      <a class="logo" href="#hero" aria-label="Pedro Paulo — início">
-        <span class="logo-text">Pedro Paulo</span><span class="logo-caret" aria-hidden="true">_</span>
-      </a>
+      <a class="logo" href="#hero" aria-label="Pedro Paulo, início">Pedro Paulo</a>
 
       <nav class="nav" id="primary-nav" aria-label="Navegação principal">
         <ul class="nav-list">
@@ -110,75 +106,88 @@
       <div class="header-actions">
         <a class="btn btn-ghost btn-sm cv-link" href="assets/cv-pedro-paulo.pdf" target="_blank" rel="noopener">CV</a>
 
-        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Alternar tema claro e escuro" aria-pressed="false">
-          <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <button class="icon-btn theme-toggle" id="theme-toggle" type="button" aria-label="Ativar tema claro">
+          <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
             <circle cx="12" cy="12" r="4" /><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" />
           </svg>
-          <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
             <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
           </svg>
         </button>
 
-        <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="primary-nav">
+        <button class="icon-btn menu-toggle" id="menu-toggle" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="primary-nav">
           <span></span><span></span><span></span>
         </button>
       </div>
     </div>
   </header>
 
-  <!-- Backdrop do menu mobile -->
   <div class="nav-backdrop" id="nav-backdrop" hidden></div>
 
   <main>
     <!-- ============================================================= -->
     <!-- HERO                                                          -->
     <!-- ============================================================= -->
-    <section class="hero section" id="hero">
+    <section class="hero" id="hero">
       <div class="container hero-grid">
         <div class="hero-content">
-          <p class="tag">
-            <span class="tag-dot" aria-hidden="true"></span>
-            Aberto a oportunidades em Engenharia e Análise de Dados
-          </p>
+          <h1 class="hero-title" aria-label="Engenharia de dados, automação e IA."><span class="w" aria-hidden="true"><span style="--i:0">Engenharia</span></span> <span class="w" aria-hidden="true"><span style="--i:1">de</span></span> <span class="w" aria-hidden="true"><span style="--i:2">dados,</span></span> <span class="w" aria-hidden="true"><span style="--i:3">automação</span></span> <span class="w" aria-hidden="true"><span style="--i:4">e</span></span> <span class="w" aria-hidden="true"><span style="--i:5">IA.</span></span></h1>
 
-          <h1 class="hero-title">
-            Engenharia de <span class="grad-text">Dados</span> e Análise
-          </h1>
-
-          <p class="hero-subtitle">
-            Pipelines ETL/ELT para dados de marketing (Meta Ads e Google Ads) e geoespaciais
-            (PostGIS), com modelagem dimensional e testes automatizados, da ingestão bruta ao
-            indicador pronto para decisão.
+          <p class="hero-lede">
+            Construo pipelines ELT com modelagem dimensional e testes, e automações com IA que passam
+            por revisão humana antes de ir para produção. Hoje atuo como Analista de Processos, Automação e IA;
+            antes, dados de marketing na TraQ! e dados geoespaciais no CENSIPAM.
           </p>
 
           <div class="hero-cta">
-            <a class="btn btn-primary" href="#projetos">Ver projetos</a>
-            <a class="btn btn-ghost" href="#contato">Contato</a>
+            <a class="btn btn-primary" href="assets/cv-pedro-paulo.pdf" download>
+              <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>
+              <span class="roll" data-text="Baixar CV"><span>Baixar CV</span></span>
+            </a>
+            <a class="btn btn-ghost" href="#projetos"><span class="roll" data-text="Ver projetos"><span>Ver projetos</span></span></a>
           </div>
-          <a class="hero-cv-link" href="assets/cv-pedro-paulo.pdf" download>
-            <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>
-            Baixar currículo (PDF)
-          </a>
 
-          <ul class="hero-facts" aria-label="Informações rápidas">
-            <li><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 12-9 12s-9-5-9-12a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg> Porto Velho, RO</li>
-            <li><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10L12 5 2 10l10 5 10-5z"/><path d="M6 12v5c0 1 3 3 6 3s6-2 6-3v-5"/></svg> Sistemas de Informação</li>
-            <li><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v12H4z"/><path d="M2 20h20"/></svg> ETL, integração e automação</li>
-            <li><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6L2 12l6 6M16 6l6 6-6 6"/></svg> Python · SQL · PostgreSQL · Docker</li>
+          <ul class="hero-links" aria-label="Perfis e localização">
+            <li>
+              <a href="https://github.com/pedropaulo-d" target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="currentColor"><path d="M12 .5C5.7.5.5 5.7.5 12c0 5.1 3.3 9.4 7.9 10.9.6.1.8-.2.8-.5v-2c-3.2.7-3.9-1.4-3.9-1.4-.5-1.3-1.3-1.7-1.3-1.7-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.4 1 .1-.8.4-1.3.8-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.4-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17 4.3 18 4.6 18 4.6c.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.3c0 .3.2.6.8.5 4.6-1.5 7.9-5.8 7.9-10.9C23.5 5.7 18.3.5 12 .5z"/></svg>
+                GitHub
+              </a>
+            </li>
+            <li>
+              <a href="https://linkedin.com/in/pedropaulo-d" target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="currentColor"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.07 2.07 0 1 1 0-4.14 2.07 2.07 0 0 1 0 4.14zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>
+                LinkedIn
+              </a>
+            </li>
+            <li>
+              <span>
+                <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 12-9 12s-9-5-9-12a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                Porto Velho, RO
+              </span>
+            </li>
           </ul>
         </div>
 
-        <!-- Ilustração do hero -->
-        <div class="hero-visual" data-animate>
-          <figure class="hero-figure">
-            <img src="assets/icon-hero.webp" alt="Ilustração de Pedro Paulo em seu ambiente de desenvolvimento, com telas de código e o lema CODE, BUILD, TEST, LEARN, REPEAT" width="960" height="960" fetchpriority="high" decoding="async" />
-            <figcaption class="hero-figure-status">
-              <span class="status"><span class="status-dot ok"></span> ETL running</span>
-              <span class="status"><span class="status-dot cyan"></span> API connected</span>
-              <span class="status"><span class="status-dot ok"></span> Deploy ready</span>
-            </figcaption>
+        <aside class="hero-side" aria-label="Foto e situação atual">
+          <figure class="portrait">
+            <img src="assets/pedro-icon.webp" alt="Foto de Pedro Paulo Lopes Alves sorrindo" width="1000" height="1000" fetchpriority="high" decoding="async" />
           </figure>
-        </div>
+          <dl class="now">
+            <div>
+              <dt>Atual</dt>
+              <dd>Analista de Processos, Automação e IA<span>Maldonado Advogados · desde nov 2026</span></dd>
+            </div>
+            <div>
+              <dt>Formação</dt>
+              <dd>Sistemas de Informação<span>Faculdade Sapiens · conclusão em dez&nbsp;2026</span></dd>
+            </div>
+            <div>
+              <dt>Aprofundando</dt>
+              <dd>dbt, Airflow e data warehouse<span>nos projetos pessoais abaixo</span></dd>
+            </div>
+          </dl>
+        </aside>
       </div>
     </section>
 
@@ -187,83 +196,27 @@
     <!-- ============================================================= -->
     <section class="section" id="projetos">
       <div class="container">
-        <header class="section-header" data-animate>
-          <p class="eyebrow">Trabalhos selecionados</p>
-          <h2 class="section-title">Projetos.</h2>
+        <header class="section-header">
+          <h2 class="section-title">Projetos</h2>
           <p class="section-lead">
             Pipelines de dados, modelagem dimensional e análise, com o código aberto no GitHub.
-            Ao final, projetos de desenvolvimento web entregues e publicados.
+            Ao final, sites entregues e publicados.
           </p>
         </header>
 
-        <!-- Subgrupo: Dados & Engenharia — carrossel scroll-snap -->
-        <div class="carousel" data-carousel>
-          <div class="carousel-head" data-animate>
-            <h3 class="group-title"><span class="group-bar group-bar--green"></span> Dados &amp; Engenharia</h3>
-            <div class="carousel-nav">
-              <button class="carousel-btn" type="button" data-carousel-prev aria-label="Ver os projetos anteriores">
-                <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
-              </button>
-              <button class="carousel-btn" type="button" data-carousel-next aria-label="Ver os próximos projetos">
-                <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>
-              </button>
-            </div>
-          </div>
+        <h3 class="group-title">Dados e engenharia</h3>
 
-          <div class="cards-rail" data-carousel-rail role="region" aria-label="Projetos de dados e engenharia — role para o lado para ver mais" tabindex="0">
-          <!-- Projeto recente em destaque -->
-          <article class="project-card project-card--data">
-            <!-- Capa alternável: sem JS, os botões ficam ocultos e só o diagrama aparece -->
-            <div class="project-media" data-media-toggle>
-              <img src="assets/project-b3.webp" alt="Diagrama do B3 Data Pipeline: ingestão pela API yfinance, camada raw em Parquet no MinIO, warehouse em DuckDB, modelagem Star Schema com dbt e indicadores de médias móveis, volatilidade, drawdown e dividend yield" loading="lazy" width="1280" height="801" data-media-panel="arquitetura" />
-              <img src="assets/project-b3-dashboard.webp" alt="Dashboard B3 no Streamlit: retorno acumulado, máximo drawdown, volatilidade e dividend yield de ABEV3, com gráfico de preço e médias móveis de 7 a 200 dias" loading="lazy" width="1152" height="720" data-media-panel="dashboard" hidden />
-              <div class="media-switch" role="group" aria-label="Alternar a capa do projeto">
-                <button type="button" aria-pressed="true" data-media-show="arquitetura">Arquitetura</button>
-                <button type="button" aria-pressed="false" data-media-show="dashboard">Dashboard</button>
-              </div>
-            </div>
-            <div class="project-body">
-              <div class="data-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
-              </div>
-              <h4 class="project-title">Pipeline de Dados da B3</h4>
-              <p class="project-facts">6 tickers · 5 anos de histórico · 49 testes dbt</p>
-              <p class="project-desc">
-                Pipeline para o mercado financeiro brasileiro, com Python/yfinance, Parquet/MinIO,
-                modelagem dimensional, dbt e Airflow para gerar indicadores analíticos da B3.
-              </p>
-              <ul class="tags">
-                <li>Python</li><li>Airflow</li><li>dbt</li><li>DuckDB</li><li>MinIO</li><li>Docker</li>
-              </ul>
-              <div class="project-actions">
-                <a class="btn btn-primary btn-sm" href="https://github.com/pedropaulo-d/b3-data-pipeline" target="_blank" rel="noopener">
-                  <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" fill="currentColor"><path d="M12 .5C5.7.5.5 5.7.5 12c0 5.1 3.3 9.4 7.9 10.9.6.1.8-.2.8-.5v-2c-3.2.7-3.9-1.4-3.9-1.4-.5-1.3-1.3-1.7-1.3-1.7-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.4 1 .1-.8.4-1.3.8-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.4-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17 4.3 18 4.6 18 4.6c.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.3c0 .3.2.6.8.5 4.6-1.5 7.9-5.8 7.9-10.9C23.5 5.7 18.3.5 12 .5z"/></svg>
-                  GitHub
-                </a>
-                <a class="btn btn-ghost btn-sm" href="https://b3-data-pipeline-jzsx7mgpas7obxzseykg8g.streamlit.app/" target="_blank" rel="noopener">
-                  <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>
-                  Dashboard
-                </a>
-              </div>
-              <p class="project-note">O app gratuito hiberna sem acessos: pode levar até 1 min para abrir.</p>
-            </div>
-          </article>
-
-          <!-- Card 1 -->
-          <article class="project-card project-card--data">
+        <!-- Destaque: projeto mais recente -->
+          <article class="project feature" data-animate>
             <div class="project-media">
-              <img src="assets/project-marketing-dw.webp" alt="Diagrama do data warehouse de marketing: APIs do Meta Ads e do Google Ads extraídas com Python para a camada Bronze em JSONB, views Silver no dbt e camada Gold em Snowflake Schema, alimentando um painel de desempenho por canal" loading="lazy" width="1280" height="801" />
+              <img src="assets/project-marketing-dw.webp" alt="Ilustração isométrica da arquitetura ELT de mídia paga: fluxos do Meta Ads e do Google Ads entrando em três camadas empilhadas, Bronze, Silver e Gold, com colunas de desempenho por canal no topo" loading="lazy" width="1280" height="801" />
             </div>
             <div class="project-body">
-              <div class="data-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v6c0 1.66 3.58 3 8 3s8-1.34 8-3V5M4 11v6c0 1.66 3.58 3 8 3s8-1.34 8-3v-6"/></svg>
-              </div>
-              <h4 class="project-title">Data Warehouse de Marketing (ELT)</h4>
-              <p class="project-facts">11 modelos dbt · 110 testes dbt · 985 testes Python</p>
+              <h4 class="project-title">Arquitetura ELT de Mídia Paga: Google Ads e Meta Ads</h4>
               <p class="project-desc">
-                Pipeline ELT que consolida Meta Ads e Google Ads em um Data Warehouse PostgreSQL, com
-                extração incremental, Airflow, dbt e camadas Bronze, Silver e Gold para análise por canal.
+                Meu TCC, “Desenvolvimento de uma arquitetura ELT para integração e consolidação de métricas de mídia paga do Google Ads e Meta Ads”. Pipeline que consolida as duas plataformas em um Data Warehouse PostgreSQL, com extração incremental, Airflow, dbt e camadas Bronze, Silver e Gold para análise por canal.
               </p>
+              <p class="project-facts">TCC · 11 modelos dbt · 110 testes dbt · 985 testes Python</p>
               <ul class="tags">
                 <li>Python</li><li>Airflow</li><li>dbt</li><li>PostgreSQL</li><li>Docker</li><li>ELT</li>
               </ul>
@@ -276,21 +229,51 @@
             </div>
           </article>
 
-          <!-- Card 2 -->
-          <article class="project-card project-card--data">
+        <div class="grid grid-3">
+        <article class="project" data-animate>
+          <div class="project-media" data-media-toggle>
+            <img src="assets/project-b3.webp" alt="Ilustração isométrica do Pipeline de Dados da B3: três camadas empilhadas, Parquet, DuckDB e dbt, atravessadas por uma linha laranja que vira a curva de um indicador, com os números 6 tickers, 5 anos e 49 testes dbt" loading="lazy" width="1280" height="801" data-media-panel="arquitetura" />
+            <img src="assets/project-b3-dashboard.webp" alt="Dashboard B3 no Streamlit: retorno acumulado, máximo drawdown, volatilidade e dividend yield de ABEV3, com gráfico de preço e médias móveis de 7 a 200 dias" loading="lazy" width="1152" height="720" data-media-panel="dashboard" hidden />
+            <div class="media-switch" role="group" aria-label="Alternar a capa do projeto">
+              <button type="button" aria-pressed="true" data-media-show="arquitetura">Arquitetura</button>
+              <button type="button" aria-pressed="false" data-media-show="dashboard">Ver dashboard</button>
+            </div>
+          </div>
+          <div class="project-body">
+            <h4 class="project-title">Pipeline de Dados da B3</h4>
+            <p class="project-desc">
+              Pipeline para o mercado financeiro brasileiro, com Python/yfinance, Parquet/MinIO,
+              modelagem dimensional, dbt e Airflow para gerar indicadores analíticos da B3.
+            </p>
+            <p class="project-facts">6 tickers · 5 anos de histórico · 49 testes dbt</p>
+            <ul class="tags">
+              <li>Python</li><li>Airflow</li><li>dbt</li><li>DuckDB</li><li>MinIO</li><li>Docker</li>
+            </ul>
+            <div class="project-actions">
+              <a class="btn btn-primary btn-sm" href="https://github.com/pedropaulo-d/b3-data-pipeline" target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" fill="currentColor"><path d="M12 .5C5.7.5.5 5.7.5 12c0 5.1 3.3 9.4 7.9 10.9.6.1.8-.2.8-.5v-2c-3.2.7-3.9-1.4-3.9-1.4-.5-1.3-1.3-1.7-1.3-1.7-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.4 1 .1-.8.4-1.3.8-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.4-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17 4.3 18 4.6 18 4.6c.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.3c0 .3.2.6.8.5 4.6-1.5 7.9-5.8 7.9-10.9C23.5 5.7 18.3.5 12 .5z"/></svg>
+                GitHub
+              </a>
+              <a class="btn btn-ghost btn-sm" href="https://b3-data-pipeline-jzsx7mgpas7obxzseykg8g.streamlit.app/" target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>
+                Abrir app
+              </a>
+            </div>
+            <p class="project-note">O app gratuito hiberna sem acessos: pode levar até 1 min para abrir.</p>
+          </div>
+        </article>
+
+          <article class="project" data-animate>
             <div class="project-media">
-              <img src="assets/project-lighthouse.webp" alt="Fluxo do Desafio Lighthouse em seis etapas: ingestão de 24 arquivos CSV, geração do schema, carga no PostgreSQL via COPY, análise em SQL, previsão de demanda e recomendação, terminando em um dashboard executivo" loading="lazy" width="1280" height="801" />
+              <img src="assets/project-lighthouse.webp" alt="Ilustração do Desafio Lighthouse: um farol laranja varre com seu feixe de luz um campo de barras de dados, com pontos de previsão subindo à direita" loading="lazy" width="1280" height="801" />
             </div>
             <div class="project-body">
-              <div class="data-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"/></svg>
-              </div>
               <h4 class="project-title">Desafio Lighthouse · Dados e IA</h4>
-              <p class="project-facts">24 CSVs · 433.424 linhas · 129 testes</p>
               <p class="project-desc">
                 Desafio de Dados e IA que transforma arquivos CSV em análises e dashboard executivo, com
                 PostgreSQL, SQL, previsão de demanda, recomendação e testes automatizados.
               </p>
+              <p class="project-facts">24 CSVs · 433.424 linhas · 129 testes</p>
               <ul class="tags">
                 <li>Python</li><li>SQL</li><li>PostgreSQL</li><li>Forecasting</li><li>Recomendação</li><li>Testes</li>
               </ul>
@@ -303,21 +286,17 @@
             </div>
           </article>
 
-          <!-- Card 3 -->
-          <article class="project-card project-card--data">
+          <article class="project" data-animate>
             <div class="project-media">
-              <img src="assets/project-soccer.webp" alt="Painel de análise de torneios da FIFA: fator casa, distribuição de gols por minuto de jogo, seleções com mais vitórias em Copas, artilheiros e decisões por pênalti" loading="lazy" width="1280" height="801" />
+              <img src="assets/project-soccer.webp" alt="Ilustração em perspectiva de um campo de futebol com barras de gols por minuto ao fundo e a trajetória de uma bola em laranja, com os números 47.399 partidas e 44.362 gols" loading="lazy" width="1280" height="801" />
             </div>
             <div class="project-body">
-              <div class="data-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 14l3-4 3 3 4-6"/></svg>
-              </div>
               <h4 class="project-title">Análise de Dados de Torneios da FIFA</h4>
-              <p class="project-facts">47.399 partidas · 44.362 gols · 1872–2024</p>
               <p class="project-desc">
                 Análise de torneios da FIFA com Python, Pandas e Plotly, integrando resultados, artilheiros
                 e pênaltis para revelar padrões de gols, fator casa e desempenho das seleções.
               </p>
+              <p class="project-facts">47.399 partidas · 44.362 gols · 1872–2024</p>
               <ul class="tags">
                 <li>Python</li><li>Pandas</li><li>Plotly</li><li>EDA</li><li>Visualização</li>
               </ul>
@@ -329,26 +308,12 @@
               </div>
             </div>
           </article>
-          </div>
         </div>
 
-        <!-- Subgrupo: Desenvolvimento Web — carrossel scroll-snap -->
-        <div class="carousel carousel--spaced" data-carousel>
-          <div class="carousel-head" data-animate>
-            <h3 class="group-title"><span class="group-bar"></span> Desenvolvimento Web</h3>
-            <div class="carousel-nav">
-              <button class="carousel-btn" type="button" data-carousel-prev aria-label="Ver os projetos anteriores">
-                <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
-              </button>
-              <button class="carousel-btn" type="button" data-carousel-next aria-label="Ver os próximos projetos">
-                <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>
-              </button>
-            </div>
-          </div>
+        <h3 class="group-title group-title--spaced">Desenvolvimento web</h3>
 
-          <div class="cards-rail" data-carousel-rail role="region" aria-label="Projetos de desenvolvimento web — role para o lado para ver mais" tabindex="0">
-          <!-- Card 1 -->
-          <article class="project-card">
+        <div class="grid grid-2">
+          <article class="project" data-animate>
             <div class="project-media">
               <img src="assets/project-ballet.webp" alt="Prévia da landing page Petit Allegro, de ballet infantil em Porto Velho, com o próximo espetáculo em destaque no topo" loading="lazy" width="1600" height="900" />
             </div>
@@ -363,13 +328,15 @@
                 <li>HTML5</li><li>CSS3</li><li>JavaScript</li><li>Mobile-first</li><li>JSON-LD</li>
               </ul>
               <div class="project-actions">
-                <a class="btn btn-primary btn-sm" href="https://karolini-fernandes.vercel.app/" target="_blank" rel="noopener">Ver projeto</a>
+                <a class="btn btn-ghost btn-sm" href="https://karolini-fernandes.vercel.app/" target="_blank" rel="noopener">
+                  <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>
+                  Ver projeto
+                </a>
               </div>
             </div>
           </article>
 
-          <!-- Card 2 -->
-          <article class="project-card">
+          <article class="project" data-animate>
             <div class="project-media">
               <img src="assets/project-beleza.webp" alt="Prévia do site do Studio Helena Fernandes, studio de beleza em Manaus especializado em coloração, mechas e cronogramas capilares" loading="lazy" width="1600" height="900" />
             </div>
@@ -377,21 +344,21 @@
               <h4 class="project-title">Site Institucional · Studio Helena Fernandes</h4>
               <p class="project-desc">
                 Site de studio de beleza em Manaus, em domínio próprio: serviços com preço e abas por
-                categoria, status "aberto agora" no fuso local, galeria de resultados, combos e
+                categoria, status “aberto agora” no fuso local, galeria de resultados, combos e
                 formulário que monta o agendamento no WhatsApp.
               </p>
               <ul class="tags">
                 <li>HTML5</li><li>CSS3</li><li>JavaScript</li><li>Responsivo</li><li>SEO</li>
               </ul>
               <div class="project-actions">
-                <a class="btn btn-primary btn-sm" href="https://studiohelenafernandes.com.br/" target="_blank" rel="noopener">Ver projeto</a>
+                <a class="btn btn-ghost btn-sm" href="https://studiohelenafernandes.com.br/" target="_blank" rel="noopener">
+                  <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>
+                  Ver projeto
+                </a>
               </div>
             </div>
           </article>
-
-          </div>
         </div>
-
       </div>
     </section>
 
@@ -400,57 +367,83 @@
     <!-- ============================================================= -->
     <section class="section section--alt" id="experiencia">
       <div class="container">
-        <header class="section-header" data-animate>
-          <p class="eyebrow">Trajetória</p>
-          <h2 class="section-title">Minha trajetória até aqui.</h2>
+        <header class="section-header">
+          <h2 class="section-title">Experiência</h2>
+          <p class="section-lead">
+            Da rede de um provedor de internet a dados geoespaciais, integrações de marketing e,
+            agora, automação e IA em um escritório de advocacia.
+          </p>
         </header>
 
-        <ol class="timeline" data-animate>
-          <li class="timeline-item" data-animate>
-            <div class="timeline-marker" aria-hidden="true"></div>
-            <div class="timeline-card">
-              <div class="timeline-top">
-                <h3 class="timeline-role">Analista de Integração e Dados</h3>
-                <span class="period">Nov 2024 — Mar 2026</span>
-              </div>
-              <p class="timeline-company">TraQ!</p>
-              <p class="timeline-desc">
-                Desenvolvimento e manutenção de pipelines ETL/ELT, integração de dados via APIs de Meta
-                Ads e Google Ads, automações com Python, n8n e Make, além de rotinas em SQL e Python
-                para extração, limpeza, modelagem e disponibilização de dados para equipes de operação.
+        <ol class="exp">
+          <li class="exp-item">
+            <p class="exp-period"><span class="badge">Atual</span>Nov 2026 — hoje</p>
+            <div class="exp-body">
+              <p class="exp-company">Maldonado Advogados <span>Porto Velho, RO</span></p>
+              <h3 class="exp-role">Analista de Processos, Automação e IA</h3>
+              <p class="exp-desc">
+                Automação da rotina jurídica: captura diária das intimações do diário oficial (DJEN),
+                classificação do ato, cálculo de prazo pelo calendário forense de cada comarca e
+                proposta de tarefas para a equipe. A IA (Claude) analisa decisões e prepara minutas
+                que o advogado revisa; uma segunda IA confere a classificação. Painel de monitoramento
+                das automações e mapeamento dos procedimentos operacionais.
               </p>
+              <ul class="tags">
+                <li>Python</li><li>Claude e Claude Code</li><li>APIs do Google</li><li>Linux/VPS</li><li>Git</li><li>Next.js</li>
+              </ul>
             </div>
           </li>
 
-          <li class="timeline-item" data-animate>
-            <div class="timeline-marker" aria-hidden="true"></div>
-            <div class="timeline-card">
-              <div class="timeline-top">
-                <h3 class="timeline-role">Estagiário</h3>
-                <span class="period">Mar 2023 — Jul 2024</span>
-              </div>
-              <p class="timeline-company">CENSIPAM · Sistema de Proteção da Amazônia</p>
-              <p class="timeline-desc">
-                Atuação com processamento de dados georreferenciados, scripts Python e SQL, tratamento
-                de bases espaciais em PostGIS e apoio à estruturação de dados para sistemas de
-                visualização WebGIS.
+          <li class="exp-item">
+            <p class="exp-period">Nov 2024 — Abr 2026</p>
+            <div class="exp-body">
+              <p class="exp-company">TraQ! <span>Porto Velho, RO · 1 ano e 6 meses</span></p>
+
+              <h3 class="exp-role">Analista de Integrações &amp; Dados <span class="exp-dates">Fev — Abr 2026</span></h3>
+              <p class="exp-desc">
+                Integrei as APIs do Meta Ads e do Google Ads, com descoberta dinâmica de várias contas
+                de anúncio, em um schema dimensional (Snowflake) com 9 métricas em grão diário por
+                anúncio. Construí pipelines ETL em Python e SQL tolerantes a falha e a esquemas
+                variáveis, e fluxos em n8n e Make que eliminaram processos manuais.
               </p>
+
+              <h3 class="exp-role exp-role--sub">Estágio em Tecnologia <span class="exp-dates">Nov 2024 — Fev 2026</span></h3>
+              <p class="exp-desc">
+                Análise de tráfego pago com Google Ads e Meta Ads, relatórios em SQL e Python,
+                automação de rotinas com Make e n8n e primeiros pipelines de dados para a equipe.
+              </p>
+              <ul class="tags">
+                <li>Python</li><li>SQL</li><li>Snowflake</li><li>Meta Ads</li><li>Google Ads</li><li>n8n</li><li>Make</li>
+              </ul>
             </div>
           </li>
 
-          <li class="timeline-item" data-animate>
-            <div class="timeline-marker" aria-hidden="true"></div>
-            <div class="timeline-card">
-              <div class="timeline-top">
-                <h3 class="timeline-role">Estagiário de Suporte Técnico</h3>
-                <span class="period">Out 2022 — Mai 2023</span>
-              </div>
-              <p class="timeline-company">Brasil Digital · Provedor de Internet</p>
-              <p class="timeline-desc">
-                Primeiro estágio na área de tecnologia: diagnóstico e resolução de problemas de
-                conectividade, desenvolvimento de scripts Python para automatizar processos de suporte
-                (reduzindo o tempo de resposta) e colaboração com as equipes de engenharia e manutenção
-                para implementar melhorias técnicas na rede.
+          <li class="exp-item">
+            <p class="exp-period">Mar 2023 — Jul 2024</p>
+            <div class="exp-body">
+              <p class="exp-company">CENSIPAM <span>Sistema de Proteção da Amazônia · Porto Velho, RO</span></p>
+              <h3 class="exp-role">Estagiário de Desenvolvimento WebGIS</h3>
+              <p class="exp-desc">
+                Contribuí para a versão 4.0 do sistema com especialistas em monitoramento de
+                incêndios e desenvolvi código modular para o Painel do Fogo. Processamento geoespacial
+                com SQL, Python e PostGIS, visualizações interativas em HTML, CSS e JavaScript, e
+                versionamento com Git e GitLab.
+              </p>
+              <ul class="tags">
+                <li>Python</li><li>SQL</li><li>PostGIS</li><li>WebGIS</li><li>JavaScript</li><li>GitLab</li>
+              </ul>
+            </div>
+          </li>
+
+          <li class="exp-item">
+            <p class="exp-period">Out 2022 — Mai 2023</p>
+            <div class="exp-body">
+              <p class="exp-company">Brasil Digital <span>Provedor de Internet · Porto Velho, RO</span></p>
+              <h3 class="exp-role">Estagiário de Suporte Técnico</h3>
+              <p class="exp-desc">
+                Primeiro estágio em tecnologia: diagnóstico e resolução de problemas de conectividade,
+                scripts Python que automatizaram processos de suporte e reduziram o tempo de resposta,
+                e trabalho com as equipes de engenharia e manutenção em melhorias na rede.
               </p>
             </div>
           </li>
@@ -463,86 +456,62 @@
     <!-- ============================================================= -->
     <section class="section" id="stack">
       <div class="container">
-        <div class="stack-top">
-          <header class="section-header" data-animate>
-            <p class="eyebrow">Stack &amp; ferramentas</p>
-            <h2 class="section-title">Tecnologias com que trabalho.</h2>
-            <p class="section-lead">
-              Ferramentas de engenharia de dados, automação e desenvolvimento web usadas nos projetos
-              e no dia a dia profissional.
-            </p>
-          </header>
+        <header class="section-header">
+          <h2 class="section-title">Stack</h2>
+          <p class="section-lead">
+            Ferramentas de dados, automação e web usadas nos projetos e no trabalho do dia a dia.
+          </p>
+        </header>
 
-          <div class="stack-terminal" data-animate>
-            <div class="terminal" role="img" aria-label="Cartão de código representando o perfil de Pedro Paulo">
-              <div class="terminal-bar">
-                <span class="dot dot-red"></span>
-                <span class="dot dot-yellow"></span>
-                <span class="dot dot-green"></span>
-                <span class="terminal-title">pedro.js</span>
-              </div>
-              <pre class="terminal-body"><code><span class="c-key">const</span> <span class="c-var">pedro</span> <span class="c-op">=</span> {
-  <span class="c-prop">role</span>: <span class="c-str">"Data Engineer"</span>,
-  <span class="c-prop">focus</span>: [<span class="c-str">"ETL/ELT"</span>, <span class="c-str">"APIs"</span>, <span class="c-str">"PostgreSQL"</span>, <span class="c-str">"Data Modeling"</span>],
-  <span class="c-prop">location</span>: <span class="c-str">"Porto Velho, RO"</span>,
-  <span class="c-prop">building</span>: <span class="c-str">"reliable data pipelines"</span>
-}<span class="c-caret" aria-hidden="true"></span></code></pre>
-            </div>
-          </div>
-        </div>
-
-        <div class="stack-grid">
-          <article class="stack-card" data-animate>
-            <h3 class="stack-card-title"><span class="group-bar"></span> Dados &amp; Engenharia</h3>
-            <ul class="chips">
-              <li>Python</li><li>SQL</li><li>PostgreSQL</li><li>PostGIS</li>
-              <li>ETL/ELT</li><li>APIs REST</li><li>Webhooks</li><li>Power BI</li>
-            </ul>
-          </article>
-
-          <article class="stack-card" data-animate>
-            <h3 class="stack-card-title"><span class="group-bar group-bar--green"></span> Automação &amp; Integração</h3>
-            <ul class="chips">
-              <li>n8n</li><li>Make</li><li>Meta Ads API</li><li>Google Ads API</li>
-              <li>Supabase</li><li>Rotinas automatizadas</li>
-            </ul>
-          </article>
-
-          <article class="stack-card" data-animate>
-            <h3 class="stack-card-title"><span class="group-bar"></span> Dev &amp; Infra</h3>
-            <ul class="chips">
-              <li>Docker</li><li>Git</li><li>GitHub</li><li>GitLab</li><li>Linux</li><li>Vercel</li>
-            </ul>
-          </article>
-
-          <article class="stack-card" data-animate>
-            <h3 class="stack-card-title"><span class="group-bar group-bar--green"></span> Web</h3>
-            <ul class="chips">
-              <li>HTML5</li><li>CSS3</li><li>JavaScript</li>
-              <li>Sites institucionais</li><li>Landing Pages</li><li>SEO básico</li>
-            </ul>
-          </article>
-
-          <!-- Card IA em destaque -->
-          <article class="stack-card stack-card--ai" data-animate>
-            <div class="ai-inner">
-              <div class="ai-head">
-                <span class="ai-icon" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2.2 4.8L19 9l-4.8 2.2L12 16l-2.2-4.8L5 9l4.8-2.2L12 2z"/><path d="M19 15l1 2.2L22 18l-2 .8L19 21l-1-2.2L16 18l2-.8L19 15z"/></svg>
-                </span>
-                <h3 class="stack-card-title stack-card-title--ai">IA no fluxo de trabalho</h3>
-              </div>
-              <p class="ai-text">
-                Uso ferramentas de IA como apoio em desenvolvimento, documentação e revisão de código.
-                A IA não substitui o critério técnico: todo output passa por revisão antes de entrar
-                no projeto.
-              </p>
-              <ul class="chips chips--ai">
-                <li>Claude Code</li><li>ChatGPT</li><li>Cursor</li><li>Codex</li>
+        <dl class="stack-list">
+          <div class="stack-row">
+            <dt>Dados e engenharia</dt>
+            <dd>
+              <ul class="chips">
+                <li>Python</li><li>SQL</li><li>PostgreSQL</li><li>PostGIS</li><li>dbt</li><li>Airflow</li>
+                <li>DuckDB</li><li>Snowflake</li><li>ETL/ELT</li><li>Modelagem dimensional</li><li>Power BI</li>
               </ul>
-            </div>
-          </article>
-        </div>
+            </dd>
+          </div>
+          <div class="stack-row">
+            <dt>Automação e integração</dt>
+            <dd>
+              <ul class="chips">
+                <li>n8n</li><li>Make</li><li>APIs REST</li><li>Webhooks</li><li>Meta Ads API</li>
+                <li>Google Ads API</li><li>APIs do Google</li><li>Supabase</li>
+              </ul>
+            </dd>
+          </div>
+          <div class="stack-row">
+            <dt>Dev e infraestrutura</dt>
+            <dd>
+              <ul class="chips">
+                <li>Docker</li><li>Linux</li><li>systemd</li><li>Git</li><li>GitHub</li><li>GitLab</li><li>Vercel</li>
+              </ul>
+            </dd>
+          </div>
+          <div class="stack-row">
+            <dt>Web</dt>
+            <dd>
+              <ul class="chips">
+                <li>HTML5</li><li>CSS3</li><li>JavaScript</li><li>Next.js</li><li>Sites institucionais</li>
+                <li>Landing pages</li><li>SEO básico</li>
+              </ul>
+            </dd>
+          </div>
+          <div class="stack-row">
+            <dt>IA no fluxo de trabalho</dt>
+            <dd>
+              <ul class="chips">
+                <li>Claude Code</li><li>Claude</li><li>ChatGPT</li><li>Cursor</li><li>Codex</li>
+              </ul>
+              <p class="stack-note">
+                A IA ajuda em desenvolvimento, documentação e revisão de código, e nunca decide
+                sozinha: todo resultado passa por conferência antes de entrar em produção.
+              </p>
+            </dd>
+          </div>
+        </dl>
       </div>
     </section>
 
@@ -551,22 +520,24 @@
     <!-- ============================================================= -->
     <section class="section section--alt" id="formacao">
       <div class="container">
-        <header class="section-header" data-animate>
-          <p class="eyebrow">Formação &amp; certificações</p>
-          <h2 class="section-title">Base acadêmica e estudos contínuos.</h2>
+        <header class="section-header">
+          <h2 class="section-title">Formação e certificações</h2>
         </header>
 
         <div class="formacao-grid">
-          <article class="edu-card" data-animate>
-            <span class="edu-badge">Graduação</span>
-            <h3 class="edu-title">Sistemas de Informação</h3>
-            <p class="edu-org">Faculdade Unisapiens</p>
-            <p class="edu-period">Jun 2022 — Atual</p>
+          <article class="edu">
+            <h3 class="edu-title">Bacharelado em Sistemas de Informação</h3>
+            <p class="edu-org">Faculdade Sapiens</p>
+            <p class="edu-period">Ago 2022 — Dez 2026</p>
+            <p class="edu-lang"><strong>Idiomas</strong> Inglês, competência profissional limitada</p>
           </article>
 
-          <article class="cert-card" data-animate>
-            <h3 class="cert-heading">Certificações</h3>
+          <article class="certs">
+            <h3 class="certs-title">Certificações</h3>
             <ul class="cert-list">
+              <li>
+                <span class="cert-name">Fundamentos de Engenharia de Dados</span>
+              </li>
               <li>
                 <span class="cert-name">Banco de Dados Espaciais</span>
                 <span class="cert-meta">TCE-RO / Escola Superior de Contas · 2024</span>
@@ -578,6 +549,9 @@
               <li>
                 <span class="cert-name">Programação em Python com Orientação a Objetos</span>
                 <span class="cert-meta">Alura · 2023</span>
+              </li>
+              <li>
+                <span class="cert-name">Curso de Python 3 do básico ao avançado, com projetos reais</span>
               </li>
               <li>
                 <span class="cert-name">Linux Fundamentos</span>
@@ -598,35 +572,44 @@
     <!-- ============================================================= -->
     <section class="section" id="sobre">
       <div class="container about-grid">
-        <div class="about-content" data-animate>
-          <p class="eyebrow">Sobre mim</p>
-          <h2 class="section-title">De APIs de anúncios a bases espaciais da Amazônia.</h2>
+        <div class="about-content">
+          <h2 class="section-title">Sobre</h2>
           <p class="about-text">
-            Sou Pedro Paulo Lopes Alves, graduando em Sistemas de Informação e atuo com dados desde
-            2022. Trabalho com pipelines ETL/ELT, integração de APIs, modelagem dimensional, automação
-            de rotinas, PostgreSQL, PostGIS e Docker.
+            Sou Pedro Paulo Lopes Alves, graduando em Sistemas de Informação, e trabalho com
+            tecnologia desde 2022 e com dados desde 2023. Comecei no suporte técnico de um provedor de internet, passei por dados
+            geoespaciais no CENSIPAM e por integrações de marketing na TraQ!, e hoje cuido de
+            processos, automação e IA em um escritório de advocacia.
           </p>
           <p class="about-text">
-            Na TraQ!, construí e mantive pipelines de integração com as APIs de Meta Ads e Google Ads,
-            disponibilizando dados tratados para as equipes de operação. No CENSIPAM, trabalhei com
-            dados georreferenciados e bases espaciais em PostGIS para sistemas WebGIS.
-          </p>
-          <p class="about-text">
-            Nos projetos pessoais aprofundo a stack analítica moderna — Airflow, dbt, modelagem em
-            Star Schema e camadas de warehouse — com foco em execução idempotente, testes de qualidade
-            e código versionado.
+            Meu critério é o mesmo em todos os contextos: o dado precisa chegar certo, a rotina
+            precisa rodar sem depender de mim e alguém precisa conferir o que a IA propõe. Nos
+            projetos pessoais aprofundo a stack analítica moderna, com Airflow, dbt e modelagem em
+            Star Schema, e foco em execução idempotente e testes de qualidade.
           </p>
         </div>
 
-        <aside class="about-visual" data-animate>
-          <figure class="profile">
-            <img src="assets/pedro-icon.webp" alt="Foto de Pedro Paulo Lopes Alves sorrindo" loading="lazy" width="1000" height="1000" />
-            <figcaption class="profile-cap">
-              <span class="profile-name">Pedro Paulo Lopes Alves</span>
-              <span class="profile-role">Engenheiro de Dados</span>
-            </figcaption>
-          </figure>
-        </aside>
+        <div class="about-method">
+          <h3 class="method-title">Como trabalho</h3>
+          <ul class="method-list">
+            <li>
+              <strong>Especificação, teste e revisão.</strong>
+              Cada automação nasce de uma especificação, é desenvolvida com testes automatizados e
+              passa por revisão independente antes de entrar em produção.
+            </li>
+            <li>
+              <strong>Liga, desliga e volta atrás.</strong>
+              Toda mudança tem uma chave para ligar e desligar e um caminho de volta.
+            </li>
+            <li>
+              <strong>Dados de clientes fora do código.</strong>
+              Nada de dados de clientes no repositório, conforme a LGPD.
+            </li>
+            <li>
+              <strong>Regras de quem opera.</strong>
+              A coordenação define, a automação aplica e a equipe confere.
+            </li>
+          </ul>
+        </div>
       </div>
     </section>
 
@@ -634,23 +617,21 @@
     <!-- CONTATO                                                       -->
     <!-- ============================================================= -->
     <section class="section section--alt" id="contato">
-      <div class="container">
-        <header class="section-header section-header--center" data-animate>
-          <p class="eyebrow">Contato</p>
-          <h2 class="section-title">Tem uma vaga em dados? Vamos conversar.</h2>
+      <div class="container contact">
+        <header class="section-header">
+          <h2 class="section-title">Vamos conversar</h2>
           <p class="section-lead">
-            Aberto a oportunidades em Engenharia de Dados, Analytics Engineering e Análise de Dados,
-            presenciais ou remotas. Para conversar sobre uma vaga ou sobre os projetos, use qualquer
-            um dos canais abaixo.
+            Para falar de uma vaga, de um projeto de dados ou de automação com IA, use qualquer um
+            dos canais abaixo.
           </p>
         </header>
 
-        <div class="contact-actions" data-animate>
+        <div class="contact-actions">
           <!-- Abre o compositor do Gmail em nova aba (via JS). O mailto: é o
                fallback para navegadores sem JS ou com app de e-mail padrão. -->
           <a class="btn btn-primary js-email" href="mailto:paulopedro.dev@gmail.com" data-subject="Contato pelo portfólio">
             <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
-            Enviar e-mail
+            <span class="roll" data-text="Enviar e-mail"><span>Enviar e-mail</span></span>
           </a>
           <a class="btn btn-ghost" href="https://linkedin.com/in/pedropaulo-d" target="_blank" rel="noopener" aria-label="Abrir perfil no LinkedIn">
             <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="currentColor"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.07 2.07 0 1 1 0-4.14 2.07 2.07 0 0 1 0 4.14zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>
@@ -668,11 +649,11 @@
           </button>
         </div>
 
-        <ul class="contact-info" data-animate>
-          <li><span class="ci-label">E-mail</span><a href="mailto:paulopedro.dev@gmail.com">paulopedro.dev@gmail.com</a></li>
-          <li><span class="ci-label">Discord</span><span class="discord-handle">p.paulo</span></li>
-          <li><span class="ci-label">Localização</span><span>Porto Velho, RO</span></li>
-        </ul>
+        <dl class="contact-info">
+          <div><dt>E-mail</dt><dd><a href="mailto:paulopedro.dev@gmail.com">paulopedro.dev@gmail.com</a></dd></div>
+          <div><dt>Discord</dt><dd>p.paulo</dd></div>
+          <div><dt>Localização</dt><dd>Porto Velho, RO</dd></div>
+        </dl>
       </div>
     </section>
   </main>
@@ -683,7 +664,7 @@
   <footer class="site-footer">
     <div class="container footer-inner">
       <p class="footer-copy">
-        © <span id="year">2026</span> Pedro Paulo Lopes Alves · Engenheiro de Dados.
+        © <span id="year">2026</span> Pedro Paulo Lopes Alves · Dados, Automação e IA.
       </p>
       <nav aria-label="Links rápidos do rodapé">
         <ul class="footer-links">
