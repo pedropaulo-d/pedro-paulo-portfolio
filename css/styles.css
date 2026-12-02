@@ -324,7 +324,7 @@ html[data-theme='light'] ::selection { background: #fabd2f; }
 html[data-theme='light'] .theme-toggle .icon-sun { display: none; }
 html[data-theme='light'] .theme-toggle .icon-moon { display: block; }
 
-.menu-toggle { display: none; flex-direction: column; gap: 4px; }
+.menu-toggle { display: none; flex-direction: column; justify-content: center; align-items: center; gap: 4px; }
 .menu-toggle span {
   display: block;
   width: 18px;
